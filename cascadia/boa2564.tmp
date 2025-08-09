@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqti0d53jdfe6"]
+
+[ext_resource type="Script" path="res://board.gd" id="1_o8ert"]
+[ext_resource type="PackedScene" uid="uid://gln2p573hyei" path="res://tile.tscn" id="2_7y1n0"]
+[ext_resource type="PackedScene" uid="uid://c1p6phakbxfcq" path="res://tile_placer.tscn" id="3_4gbv3"]
+[ext_resource type="Script" path="res://MapCamera2D.gd" id="3_knet6"]
+[ext_resource type="PackedScene" uid="uid://dluktqcm6qvi4" path="res://animal.tscn" id="3_xs0rf"]
+
+[node name="Board" type="Node2D"]
+position = Vector2(575, 327)
+script = ExtResource("1_o8ert")
+tile_proto = ExtResource("2_7y1n0")
+animal_proto = ExtResource("3_xs0rf")
+placer_proto = ExtResource("3_4gbv3")
+tile_width = 53
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_knet6")
+pan_speed = 0.0
+drag_inertia = 0.0

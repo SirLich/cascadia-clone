@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyio1j5d8ciq6"]
+
+[ext_resource type="Script" uid="uid://cvxfsas6kok61" path="res://scenes/ui/lobby/lobby.gd" id="1_u64te"]
+[ext_resource type="PackedScene" uid="uid://lwjelx6cde2n" path="res://scenes/ui/user_entry/user_entry.tscn" id="2_iuusl"]
+
+[node name="Lobby" type="Control" node_paths=PackedStringArray("lobby_code_lineedit", "copy_lobby_button", "leave_button", "start_button", "users")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u64te")
+lobby_code_lineedit = NodePath("VBoxContainer/HBoxContainer/LineEdit")
+copy_lobby_button = NodePath("VBoxContainer/HBoxContainer/CopyLobbyCodeButton")
+leave_button = NodePath("VBoxContainer/HBoxContainer/Leave")
+start_button = NodePath("VBoxContainer/HBoxContainer/StartButton")
+user_entry_proto = ExtResource("2_iuusl")
+users = NodePath("VBoxContainer/Users")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.5
+offset_top = -56.0
+offset_right = 133.5
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Lobby Code:"
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+editable = false
+
+[node name="CopyLobbyCodeButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Copy"
+
+[node name="StartButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Start
+"
+
+[node name="Leave" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Leave
+"
+
+[node name="Users" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4

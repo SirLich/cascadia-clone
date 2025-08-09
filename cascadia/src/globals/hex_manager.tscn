@@ -1,0 +1,17 @@
+[gd_scene load_steps=10 format=3 uid="uid://ctxrijgl0xve0"]
+
+[ext_resource type="Script" uid="uid://bfk000iu3rgrc" path="res://src/globals/hex_manager.gd" id="1_j4fin"]
+[ext_resource type="PackedScene" uid="uid://gln2p573hyei" path="res://scenes/tile/tile.tscn" id="2_gvw3y"]
+[ext_resource type="PackedScene" uid="uid://dluktqcm6qvi4" path="res://scenes/animal/animal.tscn" id="3_oc8is"]
+[ext_resource type="Script" uid="uid://crpgrp1xq7jjn" path="res://src/data/starter_tile_data.gd" id="4_7t68m"]
+[ext_resource type="Resource" uid="uid://cpaw3klri3sw5" path="res://src/data/starter_tiles/starter_bear.tres" id="5_yke2x"]
+[ext_resource type="Resource" uid="uid://ddoen14snbfhc" path="res://src/data/starter_tiles/starter_goat.tres" id="6_31afo"]
+[ext_resource type="Resource" uid="uid://drfg768alob1r" path="res://src/data/starter_tiles/starter_lynx.tres" id="7_qo8eg"]
+[ext_resource type="Resource" uid="uid://bnwangl8xssee" path="res://src/data/starter_tiles/starter_ospay.tres" id="8_rgjb5"]
+[ext_resource type="Resource" uid="uid://cgg83fqshnbde" path="res://src/data/starter_tiles/starter_otter.tres" id="9_7i0t5"]
+
+[node name="HexManager" type="Node2D"]
+script = ExtResource("1_j4fin")
+hex_proto = ExtResource("2_gvw3y")
+animal_proto = ExtResource("3_oc8is")
+starting_tiles = Array[ExtResource("4_7t68m")]([ExtResource("5_yke2x"), ExtResource("6_31afo"), ExtResource("7_qo8eg"), ExtResource("8_rgjb5"), ExtResource("9_7i0t5")])

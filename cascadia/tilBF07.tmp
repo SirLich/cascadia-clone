@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://gln2p573hyei"]
+
+[ext_resource type="Material" uid="uid://3bhlbml5byd8" path="res://tile.tres" id="1_qc3cu"]
+[ext_resource type="Script" path="res://tile.gd" id="1_xuu2s"]
+[ext_resource type="Texture2D" uid="uid://cxjr7eybmeinr" path="res://hex_mask.png" id="4_m10qt"]
+[ext_resource type="Texture2D" uid="uid://oihatc6dw0ao" path="res://hippo.png" id="4_x2c8m"]
+
+[node name="Tile" type="Node2D" node_paths=PackedStringArray("sprite")]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_xuu2s")
+sprite = NodePath("Hex")
+
+[node name="Hex" type="Sprite2D" parent="."]
+material = ExtResource("1_qc3cu")
+scale = Vector2(1, 1)
+texture = ExtResource("4_m10qt")
+
+[node name="SingleAnimal" type="Node2D" parent="."]
+visible = false
+scale = Vector2(1, 1)
+
+[node name="animal_a1" type="Sprite2D" parent="SingleAnimal"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")
+
+[node name="DoubleAnimal" type="Node2D" parent="."]
+visible = false
+scale = Vector2(1, 1)
+
+[node name="animal_b1" type="Sprite2D" parent="DoubleAnimal"]
+position = Vector2(55, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")
+
+[node name="animal_b2" type="Sprite2D" parent="DoubleAnimal"]
+position = Vector2(-55, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")
+
+[node name="TripleAnimal" type="Node2D" parent="."]
+visible = false
+scale = Vector2(1, 1)
+
+[node name="animal_c1" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(55, 45)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")
+
+[node name="animal_c2" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(-70, 45)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")
+
+[node name="animal_c3" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(0, -60)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x2c8m")

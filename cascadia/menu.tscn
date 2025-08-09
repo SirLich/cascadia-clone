@@ -1,0 +1,115 @@
+[gd_scene load_steps=7 format=3 uid="uid://whi7c338pj3h"]
+
+[ext_resource type="PackedScene" uid="uid://dt0dryn17btyi" path="res://scenes/holder/hex_holder_row.tscn" id="1_7yvfn"]
+[ext_resource type="Script" uid="uid://4adnayoxfn8k" path="res://src/ui/menu.gd" id="1_28rrc"]
+[ext_resource type="Script" uid="uid://c5fc15r51asvy" path="res://src/ui/hex_row_manager.gd" id="2_8ek20"]
+[ext_resource type="PackedScene" uid="uid://bqti0d53jdfe6" path="res://scenes/board/board.tscn" id="4_vujrn"]
+[ext_resource type="PackedScene" uid="uid://lttey7qapmpx" path="res://scenes/dummy_player/dummy_player.tscn" id="5_dfu75"]
+[ext_resource type="PackedScene" uid="uid://bwl5fk6ux2ixx" path="res://scenes/sidebar_player/sidebar_player.tscn" id="7_d40p8"]
+
+[node name="Menu" type="Control" node_paths=PackedStringArray("player_button_slot", "dummy_players_slot", "player_board", "hex_row_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28rrc")
+player_button_slot = NodePath("MainPlayer/VBoxContainer/HBoxContainer2/VBoxContainer")
+dummy_players_slot = NodePath("DummyPlayersSlot")
+button_proto = ExtResource("7_d40p8")
+dummy_player_proto = ExtResource("5_dfu75")
+player_board = NodePath("MainPlayer/VBoxContainer/HBoxContainer2/SubViewportContainer/SubViewport/Board")
+hex_row_manager = NodePath("MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager")
+
+[node name="MainPlayer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPlayer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPlayer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Help" type="Button" parent="MainPlayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Help?"
+
+[node name="Spacer2" type="Control" parent="MainPlayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPlayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MainPlayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Exit" type="Button" parent="MainPlayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Exit
+"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainPlayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HexRowManager" type="VBoxContainer" parent="MainPlayer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+mouse_filter = 0
+script = ExtResource("2_8ek20")
+
+[node name="HexRow" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager" instance=ExtResource("1_7yvfn")]
+layout_mode = 2
+
+[node name="HexRow2" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager" instance=ExtResource("1_7yvfn")]
+layout_mode = 2
+
+[node name="HexRow3" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager" instance=ExtResource("1_7yvfn")]
+layout_mode = 2
+
+[node name="HexRow4" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager" instance=ExtResource("1_7yvfn")]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="MainPlayer/VBoxContainer/HBoxContainer2/HexRowManager"]
+layout_mode = 2
+text = "Clear"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MainPlayer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MainPlayer/VBoxContainer/HBoxContainer2/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Board" parent="MainPlayer/VBoxContainer/HBoxContainer2/SubViewportContainer/SubViewport" instance=ExtResource("4_vujrn")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPlayer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="DummyPlayersSlot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

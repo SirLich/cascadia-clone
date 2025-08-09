@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://cavokmd0k2i6t"]
+
+[ext_resource type="Script" uid="uid://d3iofvh651pr4" path="res://scenes/ui/notification.gd" id="1_58odu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e4e4y"]
+bg_color = Color(0.222099, 0.211699, 0.388564, 1)
+
+[node name="Notification" type="PanelContainer" node_paths=PackedStringArray("label")]
+custom_minimum_size = Vector2(500, 300)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e4e4y")
+script = ExtResource("1_58odu")
+label = NodePath("VBoxContainer/Label")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "My Message"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OK"
+
+[connection signal="button_up" from="VBoxContainer/Button" to="." method="_on_button_button_up"]

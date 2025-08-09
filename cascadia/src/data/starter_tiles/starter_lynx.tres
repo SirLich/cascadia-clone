@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CStarterTileData" load_steps=6 format=3 uid="uid://drfg768alob1r"]
+
+[ext_resource type="Script" uid="uid://crpgrp1xq7jjn" path="res://src/data/starter_tile_data.gd" id="1_lxgng"]
+[ext_resource type="Script" uid="uid://c75klhudsivg6" path="res://src/data/tile_data.gd" id="2_mdv0g"]
+
+[sub_resource type="Resource" id="Resource_k2ncj"]
+script = ExtResource("2_mdv0g")
+biome_a = 0
+biome_b = 0
+rotation = 0
+num_animals = 1
+animal_a_index = 1
+animal_b_index = -1
+animal_c_index = -1
+id = 0
+
+[sub_resource type="Resource" id="Resource_vty1a"]
+script = ExtResource("2_mdv0g")
+biome_a = 1
+biome_b = 4
+rotation = 0
+num_animals = 3
+animal_a_index = 3
+animal_b_index = 1
+animal_c_index = 4
+id = 0
+
+[sub_resource type="Resource" id="Resource_87jh5"]
+script = ExtResource("2_mdv0g")
+biome_a = 2
+biome_b = 3
+rotation = 0
+num_animals = 2
+animal_a_index = -1
+animal_b_index = 2
+animal_c_index = -1
+id = 0
+
+[resource]
+script = ExtResource("1_lxgng")
+friendly_name = "Lynx"
+tiles = Array[ExtResource("2_mdv0g")]([SubResource("Resource_k2ncj"), SubResource("Resource_vty1a"), SubResource("Resource_87jh5")])

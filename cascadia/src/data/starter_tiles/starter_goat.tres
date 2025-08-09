@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CStarterTileData" load_steps=6 format=3 uid="uid://ddoen14snbfhc"]
+
+[ext_resource type="Script" uid="uid://crpgrp1xq7jjn" path="res://src/data/starter_tile_data.gd" id="1_pg8ki"]
+[ext_resource type="Script" uid="uid://c75klhudsivg6" path="res://src/data/tile_data.gd" id="2_dh1ko"]
+
+[sub_resource type="Resource" id="Resource_vg6qa"]
+script = ExtResource("2_dh1ko")
+biome_a = 2
+biome_b = 2
+rotation = 0
+num_animals = 1
+animal_a_index = 2
+animal_b_index = -1
+animal_c_index = -1
+id = 0
+
+[sub_resource type="Resource" id="Resource_f784e"]
+script = ExtResource("2_dh1ko")
+biome_a = 3
+biome_b = 4
+rotation = 0
+num_animals = 3
+animal_a_index = 3
+animal_b_index = 2
+animal_c_index = -1
+id = 0
+
+[sub_resource type="Resource" id="Resource_li5rk"]
+script = ExtResource("2_dh1ko")
+biome_a = 1
+biome_b = 0
+rotation = 0
+num_animals = 2
+animal_a_index = 4
+animal_b_index = 1
+animal_c_index = -1
+id = 0
+
+[resource]
+script = ExtResource("1_pg8ki")
+friendly_name = "Goat"
+tiles = Array[ExtResource("2_dh1ko")]([SubResource("Resource_vg6qa"), SubResource("Resource_f784e"), SubResource("Resource_li5rk")])

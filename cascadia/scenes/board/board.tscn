@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://bqti0d53jdfe6"]
+
+[ext_resource type="Script" uid="uid://y3m85ugicwl1" path="res://scenes/board/board.gd" id="1_vbpcn"]
+[ext_resource type="PackedScene" uid="uid://gln2p573hyei" path="res://scenes/tile/tile.tscn" id="2_o6opx"]
+[ext_resource type="PackedScene" uid="uid://dluktqcm6qvi4" path="res://scenes/animal/animal.tscn" id="3_8x7hv"]
+[ext_resource type="PackedScene" uid="uid://c1p6phakbxfcq" path="res://scenes/placer/tile_placer.tscn" id="4_q5dv3"]
+[ext_resource type="PackedScene" uid="uid://dv04t1wstjhjp" path="res://scenes/placer/animal_placer.tscn" id="5_03n48"]
+[ext_resource type="Script" uid="uid://bwvtgp0i7ql6n" path="res://src/utils/MapCamera2D.gd" id="6_5sf20"]
+
+[node name="Board" type="Node2D" node_paths=PackedStringArray("camera")]
+position = Vector2(575, 327)
+script = ExtResource("1_vbpcn")
+tile_proto = ExtResource("2_o6opx")
+animal_proto = ExtResource("3_8x7hv")
+placer_proto = ExtResource("4_q5dv3")
+animal_placer_proto = ExtResource("5_03n48")
+tile_width = 60
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("6_5sf20")
+pan_speed = 0.0
+drag_inertia = 0.0

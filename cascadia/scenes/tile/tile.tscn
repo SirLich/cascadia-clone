@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://gln2p573hyei"]
+
+[ext_resource type="Script" uid="uid://g171lbr7mpi8" path="res://scenes/tile/tile.gd" id="1_c2btv"]
+[ext_resource type="Material" uid="uid://3bhlbml5byd8" path="res://scenes/tile/tile.tres" id="2_x38ln"]
+[ext_resource type="Texture2D" uid="uid://cxjr7eybmeinr" path="res://assets/tile/hex_mask.png" id="3_ipdnh"]
+[ext_resource type="Texture2D" uid="uid://ct3f2utx4ud0c" path="res://assets/animals/river_otter.png" id="4_cyenl"]
+
+[node name="Tile" type="Node2D" node_paths=PackedStringArray("sprite", "group_a", "group_b", "group_c", "animal_a1", "animal_b1", "animal_b2", "animal_c1", "animal_c2", "animal_c3")]
+z_index = 1
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_c2btv")
+sprite = NodePath("Hex")
+group_a = NodePath("SingleAnimal")
+group_b = NodePath("DoubleAnimal")
+group_c = NodePath("TripleAnimal")
+animal_a1 = NodePath("SingleAnimal/animal_a1")
+animal_b1 = NodePath("DoubleAnimal/animal_b1")
+animal_b2 = NodePath("DoubleAnimal/animal_b2")
+animal_c1 = NodePath("TripleAnimal/animal_c1")
+animal_c2 = NodePath("TripleAnimal/animal_c2")
+animal_c3 = NodePath("TripleAnimal/animal_c3")
+
+[node name="Hex" type="Sprite2D" parent="."]
+material = ExtResource("2_x38ln")
+texture = ExtResource("3_ipdnh")
+
+[node name="SingleAnimal" type="Node2D" parent="."]
+visible = false
+
+[node name="animal_a1" type="Sprite2D" parent="SingleAnimal"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")
+
+[node name="DoubleAnimal" type="Node2D" parent="."]
+visible = false
+
+[node name="animal_b1" type="Sprite2D" parent="DoubleAnimal"]
+position = Vector2(55, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")
+
+[node name="animal_b2" type="Sprite2D" parent="DoubleAnimal"]
+position = Vector2(-55, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")
+
+[node name="TripleAnimal" type="Node2D" parent="."]
+visible = false
+
+[node name="animal_c1" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(55, 45)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")
+
+[node name="animal_c2" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(-70, 45)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")
+
+[node name="animal_c3" type="Sprite2D" parent="TripleAnimal"]
+position = Vector2(0, -60)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_cyenl")

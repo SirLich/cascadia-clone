@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhic23j3lyd6f"]
+
+[ext_resource type="Script" uid="uid://dquqowcteft2i" path="res://scenes/ui/join_lobby/join_lobby.gd" id="1_bclef"]
+[ext_resource type="PackedScene" uid="uid://bemiwpiempiy5" path="res://scenes/ui/loading_screen.tscn" id="2_yv661"]
+
+[node name="JoinLobby" type="Control" node_paths=PackedStringArray("lobby_code_lineedit", "loading_screen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bclef")
+lobby_code_lineedit = NodePath("VBoxContainer/HBoxContainer2/LineEdit")
+loading_screen = NodePath("LoadingScreen")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Game Code"
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Join" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Join"
+
+[node name="Back" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="LoadingScreen" parent="." instance=ExtResource("2_yv661")]
+visible = false
+layout_mode = 1
+
+[connection signal="button_up" from="VBoxContainer/Join" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="VBoxContainer/Back" to="." method="_on_back_button_up"]

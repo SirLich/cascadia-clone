@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqtrncfnbeguq"]
+
+[ext_resource type="Theme" uid="uid://yjvulu7tqalt" path="res://theme.tres" id="1_8dl6e"]
+[ext_resource type="Script" uid="uid://68uwaqtxtyw6" path="res://scenes/ui/game.gd" id="1_joalb"]
+[ext_resource type="PackedScene" uid="uid://bwnr5qdcu1ben" path="res://scenes/ui/login/login.tscn" id="2_e63t5"]
+[ext_resource type="PackedScene" uid="uid://bemiwpiempiy5" path="res://scenes/ui/loading_screen.tscn" id="3_dit5u"]
+[ext_resource type="PackedScene" uid="uid://cavokmd0k2i6t" path="res://notification.tscn" id="4_bndl8"]
+
+[node name="Game" type="Control" node_paths=PackedStringArray("loading_screen", "notification_slot") groups=["GAME"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8dl6e")
+script = ExtResource("1_joalb")
+loading_screen = NodePath("LoadingScreen")
+notification_slot = NodePath("Notification")
+notification_prototype = ExtResource("4_bndl8")
+
+[node name="Slot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Login" parent="Slot" instance=ExtResource("2_e63t5")]
+layout_mode = 1
+
+[node name="LoadingScreen" parent="." instance=ExtResource("3_dit5u")]
+visible = false
+layout_mode = 1
+
+[node name="Notification" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2

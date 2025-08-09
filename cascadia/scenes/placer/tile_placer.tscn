@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1p6phakbxfcq"]
+
+[ext_resource type="Script" uid="uid://huc0t7b0v8nj" path="res://scenes/placer/tile_placer.gd" id="1_edfar"]
+[ext_resource type="Script" uid="uid://g171lbr7mpi8" path="res://scenes/tile/tile.gd" id="2_7weql"]
+[ext_resource type="Texture2D" uid="uid://cxjr7eybmeinr" path="res://assets/tile/hex_mask.png" id="3_bolp3"]
+
+[node name="TilePlacer" type="Node2D"]
+visible = false
+script = ExtResource("1_edfar")
+script_type = ExtResource("2_7weql")
+
+[node name="HexMask" type="Sprite2D" parent="."]
+modulate = Color(0.312527, 0.562901, 0.379699, 1)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_bolp3")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -46.0
+offset_top = -45.0
+offset_right = 46.0
+offset_bottom = 43.0
+metadata/_edit_use_anchors_ = true
+
+[connection signal="gui_input" from="Control" to="." method="_on_control_gui_input"]
+[connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]
+[connection signal="mouse_exited" from="Control" to="." method="_on_control_mouse_exited"]

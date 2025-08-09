@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dluktqcm6qvi4"]
+
+[ext_resource type="Script" uid="uid://bqv2osit44kao" path="res://scenes/animal/animal.gd" id="1_ww8uf"]
+[ext_resource type="Texture2D" uid="uid://dp2jnribhlmb6" path="res://assets/animals/bear.png" id="2_b7flv"]
+
+[node name="Animal" type="Node2D" node_paths=PackedStringArray("sprite")]
+z_index = 1
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_ww8uf")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_b7flv")

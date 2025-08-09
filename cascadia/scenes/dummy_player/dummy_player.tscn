@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://lttey7qapmpx"]
+
+[ext_resource type="Script" uid="uid://8ctxhiiegret" path="res://scenes/dummy_player/dummy_player.gd" id="1_spmaa"]
+[ext_resource type="PackedScene" uid="uid://bqti0d53jdfe6" path="res://scenes/board/board.tscn" id="2_4ghol"]
+
+[node name="DummyPlayer" type="MarginContainer" node_paths=PackedStringArray("board", "player_label")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_spmaa")
+board = NodePath("VBoxContainer/SubViewportContainer/SubViewport/Board")
+player_label = NodePath("VBoxContainer/Label")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.281187, 0.281187, 0.281187, 0.882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Close"
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "NAME"
+horizontal_alignment = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1152, 582)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Board" parent="VBoxContainer/SubViewportContainer/SubViewport" instance=ExtResource("2_4ghol")]
+
+[connection signal="button_up" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_button_button_up"]

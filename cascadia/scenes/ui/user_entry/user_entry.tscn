@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://lwjelx6cde2n"]
+
+[ext_resource type="Script" uid="uid://c3ja7oojvkrxd" path="res://scenes/ui/user_entry/user_entry.gd" id="1_5hkln"]
+
+[node name="UserEntry" type="HBoxContainer" node_paths=PackedStringArray("label", "host_checkbox")]
+script = ExtResource("1_5hkln")
+label = NodePath("Label")
+host_checkbox = NodePath("CheckBox")
+
+[node name="CheckBox" type="CheckBox" parent="."]
+layout_mode = 2
+text = "Host?"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "Bob
+"

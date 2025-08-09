@@ -1,0 +1,20 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnea72sgi4l3g"]
+
+[ext_resource type="Script" uid="uid://qolmefnjqqy5" path="res://src/globals/global_data.gd" id="1_q33ot"]
+[ext_resource type="Texture2D" uid="uid://dp2jnribhlmb6" path="res://assets/animals/bear.png" id="2_pnd0f"]
+[ext_resource type="Texture2D" uid="uid://cnnci5b6cfpll" path="res://assets/animals/lynx.png" id="3_xyyg6"]
+[ext_resource type="Texture2D" uid="uid://dxhwuxbfu2g4q" path="res://assets/animals/mountain_goat.png" id="4_pqtq1"]
+[ext_resource type="Texture2D" uid="uid://3owpcc2glkk" path="res://assets/animals/ospray.png" id="4_wolfb"]
+[ext_resource type="Texture2D" uid="uid://ct3f2utx4ud0c" path="res://assets/animals/river_otter.png" id="6_xx5iu"]
+[ext_resource type="PackedScene" uid="uid://dyio1j5d8ciq6" path="res://scenes/ui/lobby/lobby.tscn" id="7_imue7"]
+[ext_resource type="PackedScene" uid="uid://basi8hvkslq3g" path="res://scenes/ui/main_menu/main_menu.tscn" id="8_u0a8q"]
+[ext_resource type="PackedScene" uid="uid://bhic23j3lyd6f" path="res://scenes/ui/join_lobby/join_lobby.tscn" id="9_vur2f"]
+[ext_resource type="PackedScene" uid="uid://whi7c338pj3h" path="res://menu.tscn" id="10_oqg4s"]
+
+[node name="GlobalData" type="Node2D"]
+script = ExtResource("1_q33ot")
+animal_textures = Array[Texture2D]([ExtResource("2_pnd0f"), ExtResource("3_xyyg6"), ExtResource("4_pqtq1"), ExtResource("4_wolfb"), ExtResource("6_xx5iu")])
+lobby_scene = ExtResource("7_imue7")
+main_menu_scene = ExtResource("8_u0a8q")
+join_lobby_scene = ExtResource("9_vur2f")
+game_scene = ExtResource("10_oqg4s")
